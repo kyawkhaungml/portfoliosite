@@ -13,7 +13,7 @@ export const DATA = {
     "Software Engineer, Forward Deployed Engineer, and Entreprenuer in the making. I love building things and finding solutions to help people.",
   summary:
     "Hi! I’m a software engineer, entrepreneur, and aspiring Forward Deployed Engineer passionate about building and scaling products with data and AI. I co-founded NiBL, a food delivery startup in NYC, where I built the production stack, including the consumer app, driver portal, real-time GPS tracking, automated ETL pipelines, and an AI-powered intelligence platform for brand partners.\n\nI enjoy working directly with customers, understanding their unique challenges, and building tailored technical solutions to solve them. Ultimately, I’m driven by the belief that technology and AI can make a meaningful impact on the world and help move humanity forward.",
-  avatarUrl: "/KKML-IMG.jpg",
+  avatarUrl: "/profile.jpg",
   skills: {
     "Languages and Frameworks": [
       "Python",
