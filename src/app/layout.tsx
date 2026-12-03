@@ -1,15 +1,35 @@
-import Navbar from "@/components/navbar";
-import { ThemeProvider } from "@/components/theme-provider";
+import StarCursor from "@/components/star-cursor";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { DATA } from "@/data/resume";
 import { cn } from "@/lib/utils";
 import type { Metadata } from "next";
-import { Inter as FontSans } from "next/font/google";
+import { Comic_Neue, Inter as FontSans, Inter_Tight, Unbounded } from "next/font/google";
 import "./globals.css";
 
 const fontSans = FontSans({
   subsets: ["latin"],
   variable: "--font-sans",
+});
+
+// Heavy display face for headings.
+const fontDisplay = Unbounded({
+  subsets: ["latin"],
+  weight: ["800"],
+  variable: "--font-display",
+});
+
+// Tight grotesque for body prose.
+const fontBody = Inter_Tight({
+  subsets: ["latin"],
+  variable: "--font-body",
+});
+
+// Comic lettering for the caption boxes in the hero.
+const fontComic = Comic_Neue({
+  subsets: ["latin"],
+  weight: ["700"],
+  style: ["italic"],
+  variable: "--font-comic",
 });
 
 export const metadata: Metadata = {
@@ -57,16 +77,15 @@ export default function RootLayout({
     <html lang="en" suppressHydrationWarning>
       <body
         className={cn(
-          "min-h-screen bg-background font-sans antialiased max-w-6xl mx-auto py-12 sm:py-24 px-6",
-          fontSans.variable
+          "min-h-screen bg-black font-sans text-zanah antialiased",
+          fontSans.variable,
+          fontDisplay.variable,
+          fontBody.variable,
+          fontComic.variable
         )}
       >
-        <ThemeProvider attribute="class" defaultTheme="light">
-          <TooltipProvider delayDuration={0}>
-            {children}
-            <Navbar />
-          </TooltipProvider>
-        </ThemeProvider>
+        <TooltipProvider delayDuration={0}>{children}</TooltipProvider>
+        <StarCursor />
       </body>
     </html>
   );
