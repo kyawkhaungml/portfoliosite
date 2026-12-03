@@ -1,4 +1,3 @@
-import { ComicCaption } from "@/components/comic-caption";
 import { ProjectCard } from "@/components/project-card";
 import { ResumeCard } from "@/components/resume-card";
 import { SectionHeading } from "@/components/section-heading";
@@ -39,18 +38,6 @@ export default function Page() {
         />
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/70 via-black/35 to-black/10" />
         <div className="pointer-events-none absolute inset-x-0 bottom-0 h-64 bg-gradient-to-b from-transparent via-black/40 to-black" />
-
-        {/* Comic caption boxes flanking the falling figure, below the text block. */}
-        <ComicCaption className="absolute left-[5%] top-[53vh] z-10 -rotate-2 md:left-[13%] md:top-[56%]">
-          That&apos;s all
-          <br />
-          it is, Miles.
-        </ComicCaption>
-        <ComicCaption className="absolute right-[5%] top-[68vh] z-10 rotate-1 md:right-[13%] md:top-[70%]">
-          A leap of
-          <br />
-          faith.
-        </ComicCaption>
 
         {/* The nav and text block share a box that ends on a fixed line just above
             the falling figure's head (about 54vh on phones, 57vh on desktop). The

@@ -23,7 +23,6 @@ const config = {
         sans: ["var(--font-sans)", ...fontFamily.sans],
         display: ["var(--font-display)", ...fontFamily.sans],
         body: ["var(--font-body)", ...fontFamily.sans],
-        comic: ["var(--font-comic)", "Comic Sans MS", "cursive"],
         mono: ["SFMono-Regular", "Consolas", "Liberation Mono", "monospace"],
       },
       colors: {

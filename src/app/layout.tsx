@@ -3,7 +3,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { DATA } from "@/data/resume";
 import { cn } from "@/lib/utils";
 import type { Metadata } from "next";
-import { Comic_Neue, Inter as FontSans, Inter_Tight, Unbounded } from "next/font/google";
+import { Inter as FontSans, Inter_Tight, Unbounded } from "next/font/google";
 import "./globals.css";
 
 const fontSans = FontSans({
@@ -22,14 +22,6 @@ const fontDisplay = Unbounded({
 const fontBody = Inter_Tight({
   subsets: ["latin"],
   variable: "--font-body",
-});
-
-// Comic lettering for the caption boxes in the hero.
-const fontComic = Comic_Neue({
-  subsets: ["latin"],
-  weight: ["700"],
-  style: ["italic"],
-  variable: "--font-comic",
 });
 
 export const metadata: Metadata = {
@@ -80,8 +72,7 @@ export default function RootLayout({
           "min-h-screen bg-black font-sans text-zanah antialiased",
           fontSans.variable,
           fontDisplay.variable,
-          fontBody.variable,
-          fontComic.variable
+          fontBody.variable
         )}
       >
         <TooltipProvider delayDuration={0}>{children}</TooltipProvider>

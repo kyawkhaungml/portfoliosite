@@ -99,7 +99,7 @@ export const DATA = {
       },
       X: {
         name: "X",
-        url: "https://x.com/KyleLwin90768",
+        url: "https://x.com/KyleLwin01",
         icon: Icons.x,
 
         navbar: true,
