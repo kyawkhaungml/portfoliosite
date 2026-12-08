@@ -1,7 +1,12 @@
 "use client";
 
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { Badge } from "@/components/ui/badge";
+import { Card, CardHeader } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
 import { motion } from "framer-motion";
+import { ChevronRightIcon } from "lucide-react";
+import Link from "next/link";
 import React from "react";
 
 interface ResumeCardProps {
@@ -9,106 +14,107 @@ interface ResumeCardProps {
   altText: string;
   title: string;
   subtitle?: string;
-  location?: string;
   href?: string;
+  badges?: readonly string[];
   period: string;
-  description?: readonly string[];
+  description?: string | readonly string[];
 }
-
-/** One row of the experience / education list. Rows with bullets expand on click. */
 export const ResumeCard = ({
   logoUrl,
   altText,
   title,
   subtitle,
-  location,
   href,
+  badges,
   period,
   description,
 }: ResumeCardProps) => {
   const [isExpanded, setIsExpanded] = React.useState(false);
-  const expandable = !!description?.length;
+
+  const handleClick = (e: React.MouseEvent<HTMLAnchorElement, MouseEvent>) => {
+    if (description) {
+      e.preventDefault();
+      setIsExpanded(!isExpanded);
+    }
+  };
 
   return (
-    <div className="border-b border-zanah/10 transition-colors hover:border-zanah/30">
-      <div
-        role={expandable ? "button" : undefined}
-        tabIndex={expandable ? 0 : undefined}
-        aria-expanded={expandable ? isExpanded : undefined}
-        onClick={expandable ? () => setIsExpanded((v) => !v) : undefined}
-        onKeyDown={
-          expandable
-            ? (e) => {
-                if (e.key === "Enter" || e.key === " ") {
-                  e.preventDefault();
-                  setIsExpanded((v) => !v);
-                }
-              }
-            : undefined
-        }
-        className={cn("flex items-center gap-4 py-5", expandable && "cursor-pointer")}
-      >
-        <div className="size-11 flex-none overflow-hidden rounded-lg bg-white ring-1 ring-zanah/10">
-          {/* Logos include remote URLs, so a plain img avoids next/image host config. */}
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={logoUrl} alt={altText} className="size-full object-contain" />
+    <Link
+      href={href || "#"}
+      target={href ? "_blank" : undefined}
+      rel={href ? "noopener noreferrer" : undefined}
+      className="block cursor-pointer"
+      onClick={handleClick}
+    >
+      <Card className="flex">
+        <div className="flex-none">
+          <Avatar className="border size-12 m-auto bg-muted-background dark:bg-foreground">
+            <AvatarImage
+              src={logoUrl}
+              alt={altText}
+              className="object-contain"
+            />
+            <AvatarFallback>{altText[0]}</AvatarFallback>
+          </Avatar>
         </div>
-
-        <div className="min-w-0 flex-1">
-          <div className="flex flex-col gap-x-4 gap-y-0.5 sm:flex-row sm:items-baseline sm:justify-between">
-            <h3 className="font-body text-base font-semibold leading-snug sm:text-lg">
-              {href ? (
-                <a
-                  href={href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={(e) => e.stopPropagation()}
-                  className="group/link hover:underline hover:underline-offset-4"
-                >
-                  {title}{" "}
-                  <span className="inline-block text-sm text-zanah/40 transition-transform group-hover/link:translate-x-1">
-                    ↗
+        <div className="flex-grow ml-4 items-center flex-col group">
+          <CardHeader>
+            <div className="flex items-center justify-between gap-x-2 text-base">
+              <h3 className="inline-flex items-center justify-center font-semibold leading-none text-xs sm:text-sm">
+                {title}
+                {badges && (
+                  <span className="inline-flex gap-x-1">
+                    {badges.map((badge, index) => (
+                      <Badge
+                        variant="secondary"
+                        className="align-middle text-xs"
+                        key={index}
+                      >
+                        {badge}
+                      </Badge>
+                    ))}
                   </span>
-                </a>
+                )}
+                <ChevronRightIcon
+                  className={cn(
+                    "size-4 translate-x-0 transform opacity-0 transition-all duration-300 ease-out group-hover:translate-x-1 group-hover:opacity-100",
+                    isExpanded ? "rotate-90" : "rotate-0"
+                  )}
+                />
+              </h3>
+              <div className="text-xs sm:text-sm tabular-nums text-muted-foreground text-right">
+                {period}
+              </div>
+            </div>
+            {subtitle && <div className="font-sans text-xs">{subtitle}</div>}
+          </CardHeader>
+          {description && (
+            <motion.div
+              initial={{ opacity: 0, height: 0 }}
+              animate={{
+                opacity: isExpanded ? 1 : 0,
+
+                height: isExpanded ? "auto" : 0,
+              }}
+              transition={{
+                duration: 0.7,
+                ease: [0.16, 1, 0.3, 1],
+              }}
+              className="mt-2 text-xs sm:text-sm"
+            >
+              {Array.isArray(description) ? (
+                <ul className="list-disc list-outside ml-4 space-y-1">
+                  {(description as readonly string[]).map((point, i) => (
+                    <li key={i}>{point}</li>
+                  ))}
+                </ul>
               ) : (
-                title
+                description
               )}
-            </h3>
-            <span className="flex-none font-mono text-xs text-zanah/40">{period}</span>
-          </div>
-          <div className="mt-0.5 flex flex-wrap items-baseline gap-x-3 font-mono text-xs text-zanah/60">
-            {subtitle && <span>{subtitle}</span>}
-            {location && <span className="text-zanah/35">{location}</span>}
-          </div>
+            </motion.div>
+          )}
         </div>
-
-        {expandable && (
-          <span
-            aria-hidden
-            className={cn(
-              "flex-none font-mono text-sm text-zanah/40 transition-transform duration-300",
-              isExpanded && "rotate-45"
-            )}
-          >
-            +
-          </span>
-        )}
-      </div>
-
-      {expandable && (
-        <motion.div
-          initial={false}
-          animate={{ opacity: isExpanded ? 1 : 0, height: isExpanded ? "auto" : 0 }}
-          transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-          className="overflow-hidden"
-        >
-          <ul className="list-disc space-y-2 pb-6 pl-[4.75rem] pr-2 font-body text-sm leading-relaxed text-zanah/70 marker:text-zanah/30">
-            {description!.map((item) => (
-              <li key={item}>{item}</li>
-            ))}
-          </ul>
-        </motion.div>
-      )}
-    </div>
+      </Card>
+    </Link>
   );
 };

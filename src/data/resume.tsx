@@ -1,5 +1,5 @@
 import { Icons } from "@/components/icons";
-import { FileTextIcon, HomeIcon, NotebookIcon } from "lucide-react";
+import { FileTextIcon, HomeIcon } from "lucide-react";
 
 export const DATA = {
   name: "Kyaw Khaung Myo Lwin",
@@ -8,7 +8,7 @@ export const DATA = {
   location: "New York, NY",
   locationLink: "https://www.google.com/maps/place/new+york,+ny",
   description:
-    "Software Engineer, Forward Deployed Engineer, and Entrepreneur in the making. I love building things and finding solutions to help people.",
+    "Software Engineer and Entrepreneur|Aspiring Forward Deployed Engineer. I love building things and finding solutions to help people.",
   summary:
     "Hi! I’m a software engineer, entrepreneur, and aspiring Forward Deployed Engineer passionate about building and scaling products with data and AI. I co-founded NiBL, a food delivery startup in NYC, where I built the production stack, including the consumer app, driver portal, real-time GPS tracking, automated ETL pipelines, and an AI-powered intelligence platform for brand partners.\n\nI enjoy working directly with customers, understanding their unique challenges, and building tailored technical solutions to solve them. Ultimately, I’m driven by the belief that technology and AI can make a meaningful impact on the world and help move humanity forward.",
   avatarUrl: "/profile.jpg",
@@ -76,7 +76,6 @@ export const DATA = {
   },
   navbar: [
     { href: "/", icon: HomeIcon, label: "Home" },
-    { href: "/blog", icon: NotebookIcon, label: "Blog" },
     { href: "/resume.pdf", icon: FileTextIcon, label: "Resume", external: true },
   ],
   contact: {
@@ -129,13 +128,13 @@ export const DATA = {
       title: "Software Engineer & Founder",
       logoUrl: "/nibl_icon.png",
       start: "Mar 2026",
-      end: "Jul 2026",
+      end: "Aug 2026",
       description: [
-        "Architected and deployed a production full-stack food delivery platform using Next.js 14, TypeScript, Express.js, and PostgreSQL, structuring a multi-app monorepo (consumer, driver, and admin web apps) with shared typed packages across Vercel and Railway deployments.",
-        "Engineered a RESTful Node.js API with geolocation-based restaurant discovery (Haversine distance ranking), Stripe payment integration, JWT and opaque bearer token authentication, real-time GPS driver tracking, and end-to-end order lifecycle management.",
-        "Built automated Python ETL pipelines using Playwright network interception to reverse-engineer undocumented third-party restaurant APIs (TapMango, Chopt), loading 200+ menu items with nested modifier groups, images, and pricing into a normalized PostgreSQL database.",
-        "Designed a normalized relational PostgreSQL schema across 15+ tables (restaurants, menus, modifiers, orders, drivers, sessions) with JSONB storage for dynamic order customizations and runtime UUID-to-name resolution for driver-facing modifier display.",
-        "Developed a real-time driver web application supporting GPS location streaming, order claim/decline workflows, and per-item modifier display; implemented consumer cart state management with Zustand, guest checkout, address geocoding, and SMS delivery notifications.",
+        "Developed and launched a production food delivery platform using Next.js 14, TypeScript, and Express.js, structured as a multi-application monorepo (consumer, driver, and admin web apps) deployed across Vercel and AWS.",
+        "Engineered a RESTful Node.js backend with geolocation-based restaurant discovery via Haversine distance ranking, Stripe payment integration, and real-time GPS tracking across the order lifecycle.",
+        "Built Python ETL pipelines with Playwright to ingest menu data from third-party restaurant sources into a normalized PostgreSQL schema.",
+        "Designed a relational PostgreSQL schema with 15+ tables, using JSONB storage for item customizations.",
+        "Built a real-time driver web app for location streaming and order workflows, with Zustand state management and SMS notifications on the consumer side.",
       ],
     },
     {
@@ -144,7 +143,7 @@ export const DATA = {
       badges: [],
       location: "Remote",
       title: "Software Engineer Intern",
-      logoUrl: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ9o3pZ4bgXk3FmVlHG-iPAn7qPYolf652NsQ&s",
+      logoUrl: "/logos/global-key-advisors.png",
       start: "Sep 2025",
       end: "Apr 2026",
       description: [
@@ -159,7 +158,7 @@ export const DATA = {
       href: "https://www.beta.nyc/",
       location: "New York, NY",
       title: "Data Analyst Intern",
-      logoUrl: "https://opendataweek.nyc/wp-content/uploads/2024/08/BetaNYC-Logo.png",
+      logoUrl: "/logos/betanyc.png",
       start: "Jan 2021",
       end: "Apr 2021",
       description: [
@@ -174,7 +173,7 @@ export const DATA = {
       badges: [],
       location: "Yangon, Myanmar",
       title: "Strategic Research Analyst Intern",
-      logoUrl: "https://media.licdn.com/dms/image/v2/C4D0BAQHRowf_Gmwitw/company-logo_200_200/company-logo_200_200/0/1656073989418/koekoetech_logo?e=2147483647&v=beta&t=8VQ8UW6d0MvBFD92tR_7_MNK1oOk-o_GfObnn8gWZuo",
+      logoUrl: "/logos/koe-koe-tech.jpg",
       start: "Mar 2020",
       end: "Jun 2020",
       description: [
@@ -188,16 +187,16 @@ export const DATA = {
     {
       school: "Columbia University in the City of New York",
       href: "https://www.columbia.edu/",
-      degree: "Bachelor's of Arts in Computer Science",
+      degree: "Bachelor of Arts in Computer Science",
       logoUrl: "/columbia.png",
       start: "2024",
-      end: "2026",
+      end: "Dec 2026 (expected)",
     },
     {
       school: "Borough of Manhattan Community College",
       href: "https://www.bmcc.cuny.edu/",
-      degree: "Associate's of Science in Computer Science",
-      logoUrl: "https://bmccprodstroac.blob.core.windows.net/uploads/2022/01/logo-2line.jpg",
+      degree: "Associate of Science in Computer Science",
+      logoUrl: "/logos/bmcc.jpg",
       start: "2022",
       end: "2023",
     }
@@ -209,15 +208,19 @@ export const DATA = {
       dates: "Mar 2026 - Aug 2026",
       active: true,
       description:
-        "As part of building NiBL, a restaurant-focused delivery startup, I designed a scalable, real-time food delivery platform architecture tailored for the U.S. market. I structured the system around a microservices-based backend with an API Gateway handling routing, authentication, and rate limiting, and defined core services for users, restaurants, orders, payments, driver dispatch, and real-time tracking. I implemented a geospatially-aware driver matching system using Redis to efficiently assign orders based on proximity, reliability, and load, while modeling the order lifecycle as an event-driven state machine to ensure consistency across services. To support live tracking, I designed a high-frequency GPS ingestion pipeline with optimized protocols (SSE for customers, WebSockets for drivers) and a tiered storage strategy for performance and cost efficiency. The architecture leverages PostgreSQL for transactional consistency, Redis for caching and geo queries, and Kafka for asynchronous event streaming, with containerized deployment on Kubernetes to enable autoscaling and fault tolerance.",
+        "NiBL is a restaurant-focused food delivery startup in NYC. I built the production stack as a multi-application monorepo with Next.js 14, TypeScript, and Express.js, deployed on Vercel and AWS. The RESTful Node.js backend ranks nearby restaurants by Haversine distance, takes payments through Stripe, and tracks drivers by GPS in real time. Python ETL pipelines using Playwright migrated 200+ menu items into a normalized PostgreSQL database with 15+ tables, using JSONB for item customizations. I also built the real-time driver web app, Zustand state management, and SMS notifications.",
       technologies: [
         "Next.js 14",
         "TypeScript",
         "Express.js",
+        "Node.js",
         "PostgreSQL",
+        "Python",
+        "Playwright",
         "Stripe",
-        "Tailwind CSS",
+        "Zustand",
         "Vercel",
+        "AWS",
       ],
       links: [
         {

@@ -21,17 +21,8 @@ const config = {
     extend: {
       fontFamily: {
         sans: ["var(--font-sans)", ...fontFamily.sans],
-        display: ["var(--font-display)", ...fontFamily.sans],
-        body: ["var(--font-body)", ...fontFamily.sans],
-        mono: ["SFMono-Regular", "Consolas", "Liberation Mono", "monospace"],
       },
       colors: {
-        zanah: "#D4ECDD",
-        "my-grey": "#161A30",
-        "my-blue": "#00d4ff",
-        "my-pink": "#B8B5FF",
-        "my-green": "#4CCD99",
-        "my-yellow": "#EBC41C",
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",
@@ -72,18 +63,6 @@ const config = {
         sm: "calc(var(--radius) - 4px)",
       },
       keyframes: {
-        my_bounce: {
-          "0%, 100%": { transform: "translateY(0)" },
-          "50%": { transform: "translateY(-10%)" },
-        },
-        pop: {
-          "0%, 100%": { transform: "translateY(0)" },
-          "50%": { transform: "translateY(-10%)" },
-        },
-        "fade-in": {
-          from: { opacity: "0" },
-          to: { opacity: "1" },
-        },
         "accordion-down": {
           from: { height: "0" },
           to: { height: "var(--radix-accordion-content-height)" },
@@ -94,9 +73,6 @@ const config = {
         },
       },
       animation: {
-        "other-bounce": "my_bounce 2s infinite",
-        pop: "pop 0.5s",
-        "fade-in": "fade-in 0.3s ease-out",
         "accordion-down": "accordion-down 0.2s ease-out",
         "accordion-up": "accordion-up 0.2s ease-out",
       },

@@ -1,27 +1,15 @@
-import StarCursor from "@/components/star-cursor";
+import Navbar from "@/components/navbar";
+import { ThemeProvider } from "@/components/theme-provider";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { DATA } from "@/data/resume";
 import { cn } from "@/lib/utils";
 import type { Metadata } from "next";
-import { Inter as FontSans, Inter_Tight, Unbounded } from "next/font/google";
+import { Inter as FontSans } from "next/font/google";
 import "./globals.css";
 
 const fontSans = FontSans({
   subsets: ["latin"],
   variable: "--font-sans",
-});
-
-// Heavy display face for headings.
-const fontDisplay = Unbounded({
-  subsets: ["latin"],
-  weight: ["800"],
-  variable: "--font-display",
-});
-
-// Tight grotesque for body prose.
-const fontBody = Inter_Tight({
-  subsets: ["latin"],
-  variable: "--font-body",
 });
 
 export const metadata: Metadata = {
@@ -69,14 +57,16 @@ export default function RootLayout({
     <html lang="en" suppressHydrationWarning>
       <body
         className={cn(
-          "min-h-screen bg-black font-sans text-zanah antialiased",
-          fontSans.variable,
-          fontDisplay.variable,
-          fontBody.variable
+          "min-h-screen bg-background font-sans antialiased max-w-6xl mx-auto py-12 sm:py-24 px-6",
+          fontSans.variable
         )}
       >
-        <TooltipProvider delayDuration={0}>{children}</TooltipProvider>
-        <StarCursor />
+        <ThemeProvider attribute="class" defaultTheme="light">
+          <TooltipProvider delayDuration={0}>
+            {children}
+            <Navbar />
+          </TooltipProvider>
+        </ThemeProvider>
       </body>
     </html>
   );

@@ -1,5 +1,15 @@
+import { Badge } from "@/components/ui/badge";
+import {
+  Card,
+  CardContent,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
 import { cn } from "@/lib/utils";
 import Image from "next/image";
+import Link from "next/link";
+import Markdown from "react-markdown";
 
 interface Props {
   title: string;
@@ -7,16 +17,14 @@ interface Props {
   description: string;
   dates: string;
   tags: readonly string[];
+  link?: string;
   image?: string;
+  video?: string;
   links?: readonly {
+    icon: React.ReactNode;
     type: string;
     href: string;
-    icon?: React.ReactNode;
   }[];
-  /** Show the whole image (for logos) instead of cropping it to fill the tile. */
-  imageContain?: boolean;
-  /** Wide, more spacious variant used for the first project. */
-  featured?: boolean;
   className?: string;
 }
 
@@ -26,84 +34,83 @@ export function ProjectCard({
   description,
   dates,
   tags,
+  link,
   image,
+  video,
   links,
-  imageContain = false,
-  featured = false,
   className,
 }: Props) {
   return (
-    <article
-      className={cn(
-        "group relative flex flex-col rounded-xl border border-zanah/10 bg-my-grey transition-all duration-300 hover:-translate-y-1 hover:border-zanah/25",
-        featured ? "px-6 py-6 sm:px-8 sm:py-7" : "px-5 py-5",
-        className
-      )}
+    <Card
+      className={
+        "flex flex-col overflow-hidden border hover:shadow-lg transition-all duration-300 ease-out h-full"
+      }
     >
-      <div className="flex items-center gap-3">
+      <Link
+        href={href || "#"}
+        className={cn("block cursor-pointer", className)}
+      >
+        {video && (
+          <video
+            src={video}
+            autoPlay
+            loop
+            muted
+            playsInline
+            className="pointer-events-none mx-auto h-40 w-full object-cover object-top" // needed because random black line at bottom of video
+          />
+        )}
         {image && (
-          <div className="size-10 flex-none overflow-hidden rounded-lg bg-white ring-1 ring-zanah/10">
-            <Image
-              src={image}
-              alt=""
-              width={80}
-              height={80}
-              className={cn("size-full", imageContain ? "object-contain" : "object-cover")}
-            />
+          <Image
+            src={image}
+            alt={title}
+            width={500}
+            height={300}
+            className="h-40 w-full overflow-hidden object-contain object-top"
+          />
+        )}
+      </Link>
+      <CardHeader className="px-2">
+        <div className="space-y-1">
+          <CardTitle className="mt-1 text-base">{title}</CardTitle>
+          <time className="font-sans text-xs">{dates}</time>
+          <div className="hidden font-sans text-xs underline print:visible">
+            {link?.replace("https://", "").replace("www.", "").replace("/", "")}
+          </div>
+          <Markdown className="prose max-w-full text-pretty font-sans text-xs text-muted-foreground dark:prose-invert">
+            {description}
+          </Markdown>
+        </div>
+      </CardHeader>
+      <CardContent className="mt-auto flex flex-col px-2">
+        {tags && tags.length > 0 && (
+          <div className="mt-2 flex flex-wrap gap-1">
+            {tags?.map((tag) => (
+              <Badge
+                className="px-1 py-0 text-[10px]"
+                variant="secondary"
+                key={tag}
+              >
+                {tag}
+              </Badge>
+            ))}
           </div>
         )}
-        <div className="min-w-0">
-          <h3
-            className={cn(
-              "font-bold leading-tight",
-              featured ? "text-xl sm:text-2xl" : "text-base sm:text-lg"
-            )}
-          >
-            {/* Stretched link: the whole card opens the project. */}
-            <a
-              href={href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="gradient after:absolute after:inset-0 after:content-['']"
-            >
-              {title}
-            </a>
-          </h3>
-          <time className="font-mono text-[11px] text-zanah/40">{dates}</time>
-        </div>
-      </div>
-
-      <p
-        className={cn(
-          "mt-4 flex-1 font-body leading-relaxed",
-          featured
-            ? "max-w-4xl text-sm text-zanah/80 sm:text-base"
-            : "text-xs text-zanah/70 sm:text-sm"
+      </CardContent>
+      <CardFooter className="px-2 pb-2">
+        {links && links.length > 0 && (
+          <div className="flex flex-row flex-wrap items-start gap-1">
+            {links?.map((link, idx) => (
+              <Link href={link?.href} key={idx} target="_blank">
+                <Badge key={idx} className="flex gap-2 px-2 py-1 text-[10px]">
+                  {link.icon}
+                  {link.type}
+                </Badge>
+              </Link>
+            ))}
+          </div>
         )}
-      >
-        {description}
-      </p>
-
-      <p className="mt-4 font-mono text-[10px] leading-relaxed text-zanah/40 sm:text-[11px]">
-        {tags.join(" · ")}
-      </p>
-
-      {links && links.length > 0 && (
-        <div className="relative z-10 mt-4 flex flex-wrap gap-2">
-          {links.map((link) => (
-            <a
-              key={link.href + link.type}
-              href={link.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-md bg-zanah px-2.5 py-1 font-sans text-[11px] font-semibold text-[#0b0d1a] transition-colors hover:bg-white"
-            >
-              {link.icon}
-              {link.type}
-            </a>
-          ))}
-        </div>
-      )}
-    </article>
+      </CardFooter>
+    </Card>
   );
 }
