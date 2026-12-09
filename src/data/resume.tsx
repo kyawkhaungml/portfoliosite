@@ -190,7 +190,7 @@ export const DATA = {
       degree: "Bachelor of Arts in Computer Science",
       logoUrl: "/columbia.png",
       start: "2024",
-      end: "Dec 2026 (expected)",
+      end: "Dec 2026",
     },
     {
       school: "Borough of Manhattan Community College",

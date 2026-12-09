@@ -127,7 +127,7 @@ export default function Page() {
                   Check out my latest work
                 </h2>
                 <p className="text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
-                  I’ve built a range of data projects and web applications, from lightweight websites to more complex, end-to-end systems. Here are a few of my favorites.
+                  I build things end to end, launch them, and work directly with the people who use them, from a food delivery platform with real users to data tools and client websites. Here are a few of my favorites.
                 </p>
               </div>
             </div>
